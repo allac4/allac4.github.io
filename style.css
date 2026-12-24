@@ -1,15 +1,14 @@
 /* ===== Базовые переменные ===== */
 :root {
-  --bg: #0b0f1a;
-  --bg-soft: #121829;
-  --card: #161d33;
-  --text: #e6ecff;
-  --muted: #8a94b3;
-  --accent: #6c8cff;
-  --accent-2: #a855f7;
-  --border: #232b45;
-  --radius: 16px;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --border: #e5e7eb;
+  --radius: 8px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -18,12 +17,9 @@ html { scroll-behavior: smooth; }
 
 body {
   font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-  background:
-    radial-gradient(1200px 600px at 10% -10%, rgba(108,140,255,.18), transparent 60%),
-    radial-gradient(900px 500px at 110% 10%, rgba(168,85,247,.15), transparent 60%),
-    var(--bg);
+  background: var(--bg);
   color: var(--text);
-  line-height: 1.65;
+  line-height: 1.6;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -31,89 +27,72 @@ body {
 
 /* ===== Шапка ===== */
 header {
-  padding: 28px 24px 20px;
+  padding: 24px 20px 18px;
   text-align: center;
+  background: var(--surface);
   border-bottom: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(22,29,51,.9), rgba(11,15,26,.4));
-  backdrop-filter: blur(8px);
-  position: sticky;
-  top: 0;
-  z-index: 10;
 }
 
 header h1 {
-  font-size: clamp(1.6rem, 3vw, 2.4rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  color: var(--text);
   margin-bottom: 14px;
 }
 
 nav {
   display: flex;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
 nav a {
   color: var(--muted);
   text-decoration: none;
-  padding: 8px 16px;
-  border-radius: 999px;
-  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: 500;
   font-size: .95rem;
-  transition: all .25s ease;
-  border: 1px solid transparent;
+  transition: color .2s, background .2s;
 }
 
 nav a:hover {
-  color: var(--text);
-  background: rgba(108,140,255,.12);
-  border-color: rgba(108,140,255,.35);
-  transform: translateY(-1px);
+  color: var(--accent);
+  background: #eef2ff;
 }
 
 /* ===== Основной контент ===== */
 main {
   flex: 1;
   width: min(960px, 92%);
-  margin: 40px auto;
+  margin: 32px auto;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
 }
 
 article {
-  background: linear-gradient(180deg, rgba(22,29,51,.95), rgba(18,24,41,.95));
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 32px;
   box-shadow: var(--shadow);
-  animation: fadeUp .6s ease both;
-}
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: translateY(0); }
 }
 
 article h2 {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   margin-bottom: 12px;
-  color: #fff;
+  color: var(--text);
 }
 
 article h3 {
-  font-size: 1.1rem;
-  margin: 22px 0 10px;
-  color: var(--accent);
+  font-size: .85rem;
+  margin: 22px 0 8px;
+  color: var(--muted);
   text-transform: uppercase;
-  letter-spacing: .06em;
-  font-size: .9rem;
+  letter-spacing: .05em;
+  font-weight: 600;
 }
 
 article p { color: var(--muted); margin-bottom: 10px; }
@@ -129,25 +108,26 @@ article li { margin-bottom: 6px; }
 article a {
   color: var(--accent);
   text-decoration: none;
-  border-bottom: 1px dashed rgba(108,140,255,.4);
 }
-article a:hover { color: var(--accent-2); border-color: var(--accent-2); }
+article a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
 
 article img {
   display: block;
   max-width: 100%;
   height: auto;
-  border-radius: 12px;
-  margin: 20px auto 0;
+  border-radius: 6px;
+  margin: 18px auto 0;
   border: 1px solid var(--border);
-  box-shadow: 0 8px 24px rgba(0,0,0,.4);
 }
 
 /* ===== Форма ===== */
 form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   margin-top: 8px;
 }
 
@@ -160,55 +140,53 @@ form label {
 form input,
 form textarea {
   width: 100%;
-  padding: 12px 14px;
-  border-radius: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
   border: 1px solid var(--border);
-  background: var(--bg-soft);
+  background: var(--surface);
   color: var(--text);
   font-family: inherit;
   font-size: .95rem;
-  transition: border .2s, box-shadow .2s;
+  transition: border-color .2s;
 }
 
 form input:focus,
 form textarea:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(108,140,255,.2);
 }
 
 form button {
   align-self: flex-start;
-  padding: 12px 26px;
+  padding: 10px 22px;
   border: none;
-  border-radius: 999px;
-  font-weight: 700;
+  border-radius: 6px;
+  font-weight: 600;
   font-size: .95rem;
   cursor: pointer;
   color: #fff;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  box-shadow: 0 6px 18px rgba(108,140,255,.35);
-  transition: transform .2s, box-shadow .2s;
+  background: var(--accent);
+  transition: background .2s;
 }
 
 form button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(168,85,247,.45);
+  background: var(--accent-hover);
 }
 
 /* ===== Подвал ===== */
 footer {
   text-align: center;
-  padding: 24px;
+  padding: 20px;
   color: var(--muted);
   font-size: .85rem;
   border-top: 1px solid var(--border);
-  margin-top: 40px;
+  background: var(--surface);
+  margin-top: 32px;
 }
 
 /* ===== Адаптив ===== */
 @media (max-width: 600px) {
-  article { padding: 22px; }
-  header { padding: 20px 16px; }
-  nav a { padding: 6px 12px; font-size: .85rem; }
+  article { padding: 20px; }
+  header { padding: 18px 14px; }
+  nav a { padding: 5px 10px; font-size: .85rem; }
 }
