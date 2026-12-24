@@ -1,0 +1,214 @@
+/* ===== Базовые переменные ===== */
+:root {
+  --bg: #0b0f1a;
+  --bg-soft: #121829;
+  --card: #161d33;
+  --text: #e6ecff;
+  --muted: #8a94b3;
+  --accent: #6c8cff;
+  --accent-2: #a855f7;
+  --border: #232b45;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(108,140,255,.18), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgba(168,85,247,.15), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Шапка ===== */
+header {
+  padding: 28px 24px 20px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(22,29,51,.9), rgba(11,15,26,.4));
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+header h1 {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 14px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: .95rem;
+  transition: all .25s ease;
+  border: 1px solid transparent;
+}
+
+nav a:hover {
+  color: var(--text);
+  background: rgba(108,140,255,.12);
+  border-color: rgba(108,140,255,.35);
+  transform: translateY(-1px);
+}
+
+/* ===== Основной контент ===== */
+main {
+  flex: 1;
+  width: min(960px, 92%);
+  margin: 40px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+article {
+  background: linear-gradient(180deg, rgba(22,29,51,.95), rgba(18,24,41,.95));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow);
+  animation: fadeUp .6s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+article h2 {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+  color: #fff;
+}
+
+article h3 {
+  font-size: 1.1rem;
+  margin: 22px 0 10px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-size: .9rem;
+}
+
+article p { color: var(--muted); margin-bottom: 10px; }
+
+article ul, article ol {
+  color: var(--muted);
+  padding-left: 1.2rem;
+  margin: 8px 0 14px;
+}
+
+article li { margin-bottom: 6px; }
+
+article a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(108,140,255,.4);
+}
+article a:hover { color: var(--accent-2); border-color: var(--accent-2); }
+
+article img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin: 20px auto 0;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 24px rgba(0,0,0,.4);
+}
+
+/* ===== Форма ===== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+form label {
+  font-size: .85rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+form input,
+form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-family: inherit;
+  font-size: .95rem;
+  transition: border .2s, box-shadow .2s;
+}
+
+form input:focus,
+form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(108,140,255,.2);
+}
+
+form button {
+  align-self: flex-start;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: .95rem;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow: 0 6px 18px rgba(108,140,255,.35);
+  transition: transform .2s, box-shadow .2s;
+}
+
+form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(168,85,247,.45);
+}
+
+/* ===== Подвал ===== */
+footer {
+  text-align: center;
+  padding: 24px;
+  color: var(--muted);
+  font-size: .85rem;
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 600px) {
+  article { padding: 22px; }
+  header { padding: 20px 16px; }
+  nav a { padding: 6px 12px; font-size: .85rem; }
+}
