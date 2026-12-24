@@ -2,24 +2,24 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>О нас — Курсы IT | Команда преподавателей и миссия</title>
-  <meta name="description" content="Узнайте о команде курсов IT: опытные преподаватели, миссия и подход к обучению программированию и веб-разработке.">
-  <meta name="keywords" content="о нас, команда курсов IT, преподаватели, миссия, обучение IT">
+  <title>Контакты — Курсы IT | Свяжитесь с нами</title>
+  <meta name="description" content="Контакты курсов IT: email, телефон, адрес и форма обратной связи. Задайте вопрос о курсах программирования и веб-разработки.">
+  <meta name="keywords" content="контакты курсов IT, связаться, email, форма обратной связи, адрес">
   <meta name="robots" content="index, follow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <meta property="og:title" content="О нас — Курсы IT">
-  <meta property="og:description" content="Команда преподавателей и миссия курсов IT.">
+  <meta property="og:title" content="Контакты — Курсы IT">
+  <meta property="og:description" content="Email, телефон, адрес и форма обратной связи курсов IT.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://yoursite.github.io/my-site/about.html">
-  <meta property="og:image" content="https://yoursite.github.io/my-site/images/team.jpg">
+  <meta property="og:url" content="https://yoursite.github.io/my-site/contacts.html">
+  <meta property="og:image" content="https://yoursite.github.io/my-site/images/contacts.jpg">
 
-  <link rel="canonical" href="https://yoursite.github.io/my-site/about.html">
+  <link rel="canonical" href="https://yoursite.github.io/my-site/contacts.html">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>О наших курсах IT</h1>
+    <h1>Контакты</h1>
     <nav>
       <a href="index.html">Главная</a>
       <a href="about.html">О нас</a>
@@ -29,18 +29,29 @@
 
   <main>
     <article>
-      <h2>Наша миссия</h2>
-      <p>Мы делаем IT-образование доступным и практичным: минимум теории — максимум реальных задач.</p>
+      <h2>Как с нами связаться</h2>
+      <ul>
+        <li>Email: <a href="mailto:info@example.com">info@example.com</a></li>
+        <li>Телефон: <a href="tel:+70000000000">+7 (000) 000-00-00</a></li>
+        <li>Адрес: г. Москва, ул. Примерная, д. 1</li>
+      </ul>
 
-      <h3>Команда</h3>
-      <img src="images/team.jpg" alt="Команда преподавателей курсов IT на занятии">
+      <h3>Форма обратной связи</h3>
+      <form action="#" method="post">
+        <label for="name">Имя</label>
+        <input type="text" id="name" name="name" placeholder="Ваше имя" required>
 
-      <h3>Наши принципы</h3>
-      <ol>
-        <li>Практика важнее заучивания</li>
-        <li>Обратная связь по каждому заданию</li>
-        <li>Современный стек технологий</li>
-      </ol>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+        <label for="message">Сообщение</label>
+        <textarea id="message" name="message" rows="4" placeholder="Напишите ваш вопрос..." required></textarea>
+
+        <button type="submit">Отправить</button>
+      </form>
+
+      <h3>Как нас найти</h3>
+      <img src="images/contacts.jpg" alt="Схема проезда до офиса курсов IT">
     </article>
   </main>
 
